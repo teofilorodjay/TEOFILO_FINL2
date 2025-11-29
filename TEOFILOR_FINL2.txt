@@ -1,0 +1,31 @@
+cd Desktop
+mkdir "SYste"
+mkdir "System Files"
+mkdir "Program Files"
+echo System File ?
+echo System File > "System Files\sys.txt"
+echo System Program File > "Program Files\prog.txt"
+icacls "System Files"
+icacls "System Files\sys.txt"
+icacls "Program Files"
+icacls "Program Files\prog.txt"
+icacls "System Files" /grant DesktopUser:(F,M,WDAC)
+icacls "Program Files" /grant DesktopUser:(F,M,WDAC)
+icacls "System Files\sys.txt" /deny DesktopUser:(D,WDAC)
+icacls "Program Files\prog.txt" /deny DesktopUser:(D,WDAC)
+icacls "System Files" & icacls "Program Files" icacls "System Files\sys.txt" & icacls "Program Files\prog.txt"
+del "System Files\sys.txt"
+rmdir "Program Files"
+icacls *.txt /grant DesktopUser:(D)
+icacls "System Files\*.txt" /grant DesktopUser:(D)
+icacls "Program Files\*.txt" /grant DesktopUser:(D)
+icacls *.txt
+icacls "System Files\*.txt"
+icacls "Program Files\*.txt"
+wmic logicaldisk get name
+diskpart
+listlis     
+chkdsk c:
+chkdsk c: /f
+cmd /k "echo Logging... & prompt $$G"
+doskey /history > TEOFILOR_FINL2.txt
